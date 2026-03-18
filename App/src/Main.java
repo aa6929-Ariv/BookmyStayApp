@@ -6,65 +6,59 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
-        System.out.println("=================================");
-        System.out.println("   WELCOME TO BOOK MY STAY 🏨");
-        System.out.println("=================================");
-
-        System.out.println("1. Add Add-On Services (UC7)");
-        System.out.println("2. Exit");
-
-        System.out.print("Enter your choice: ");
-        int choice = sc.nextInt();
-
-        switch (choice) {
-            case 1:
-                runUseCase7();
-                break;
-            case 2:
-                System.out.println("Thank you for using BookMyStay!");
-                break;
-            default:
-                System.out.println("Invalid choice!");
-        }
-    }
-
-    public static void runUseCase7() {
-        Scanner sc = new Scanner(System.in);
-        com.bookmystay.AddOnServiceManager manager = new AddOnServiceManager();
-
-        System.out.print("Enter Reservation ID: ");
-        String reservationId = sc.nextLine();
+        BookingHistory history = new BookingHistory();
+        BookingReportService reportService = new BookingReportService();
 
         while (true) {
-            System.out.println("\nSelect Service:");
-            System.out.println("1. WiFi - ₹200");
-            System.out.println("2. Breakfast - ₹500");
-            System.out.println("3. Exit");
+            System.out.println("\n=================================");
+            System.out.println("      WELCOME TO BOOK MY STAY 🏨");
+            System.out.println("=================================");
+            System.out.println("1. Add Reservation (Simulate Booking)");
+            System.out.println("2. Show Booking History (UC8)");
+            System.out.println("3. Show Booking Summary (UC8)");
+            System.out.println("4. Exit");
 
+            System.out.print("Enter your choice: ");
             int choice = sc.nextInt();
             sc.nextLine(); // clear buffer
 
-            if (choice == 3) break;
-
-            AddOnService service = null;
             switch (choice) {
                 case 1:
-                    service = new AddOnService("S1", "WiFi", 200);
+                    simulateBooking(history, sc);
                     break;
                 case 2:
-                    service = new AddOnService("S2", "Breakfast", 500);
+                    reportService.printAllBookings(history);
                     break;
+                case 3:
+                    reportService.printSummary(history);
+                    break;
+                case 4:
+                    System.out.println("Thank you for using BookMyStay!");
+                    return;
                 default:
                     System.out.println("Invalid choice!");
-                    continue;
             }
-
-            manager.addService(reservationId, service);
-            System.out.println(service.getServiceName() + " added!");
         }
+    }
 
-        double total = manager.calculateServiceCost(reservationId);
-        System.out.println("Total Add-On Cost: ₹" + total);
+    // Method to simulate booking confirmation
+    public static void simulateBooking(BookingHistory history, Scanner sc) {
+        System.out.print("Enter Reservation ID: ");
+        String id = sc.nextLine();
+
+        System.out.print("Enter Guest Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Room Number: ");
+        int room = sc.nextInt();
+
+        System.out.print("Enter Total Cost: ");
+        double total = sc.nextDouble();
+        sc.nextLine(); // clear buffer
+
+        Reservation reservation = new Reservation(id, name, room, total);
+        history.addReservation(reservation);
+
+        System.out.println("Reservation confirmed and stored in booking history!");
     }
 }
